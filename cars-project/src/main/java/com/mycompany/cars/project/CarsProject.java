@@ -119,7 +119,7 @@ public class CarsProject {
         //variables user
         String first_name , last_name , email , mobile_phone , address , status, res,  fecha_input;
         int opt , id , age , city_id , verify_id;
-        boolean menu_status= true , opt_menu_status,  validate = false;
+        boolean menu_status= true , opt_menu_status,  validate = false; boolean validate_else = false;
         LocalDateTime created_at , updated_at;
         LocalDate birth_date;
         
@@ -250,15 +250,17 @@ public class CarsProject {
                                     for(int i = 0 ; i < user.size(); i += 1){
                                     
                                         if(user.get(i).getId() == verify_id){
-                                            
+                                            validate_else = true;
                                             System.out.println("The user exists in the system!");
                                             System.out.println("user N°: " + (i+1));
                                             user.get(i).ListUsers();
-                                        }else{
+                                        }
+                                    }  
+                                    if(!validate_else == false){
                                          System.out.println("user does not exist in the system");
                                         }
-                                    }    
                                 
+                                    
                                 System.out.println("Press a key to continue.");
                                 res = data.nextLine();                              
                                 
@@ -270,6 +272,7 @@ public class CarsProject {
                                 
                                 for(int i = 0; i < user.size(); i +=1){
                                     if(user.get(i).getId() == verify_id){
+                                        validate_else = true;
                                         System.out.println("user data currently\n"
                                                            + "user n°: " + (i+1));
                                         user.get(i).ListUsers();
@@ -341,10 +344,12 @@ public class CarsProject {
                                         user.get(i).setUpdatedAt(updated_at);
                                                                          
                                         System.out.println("User successfully updated!.");
-                                    }else{
-                                        System.out.println("user does not exist in the system.");
                                     }
                                 }
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
+                                }
+                                
                                 
                                 System.out.println("Press a key to continue.");
                                 res = data.nextLine();
@@ -358,6 +363,7 @@ public class CarsProject {
                                 verify_id = verifyId();
                                 for(int i = 0 ; i < user.size(); i+=1){
                                     if( user.get(i).getId()== verify_id){
+                                        validate_else = true;
                                         user.get(i).setFirstName(" ");
                                         user.get(i).setLastName(" ");
                                         user.get(i).setEmail(" ");
@@ -373,12 +379,12 @@ public class CarsProject {
                                         
                                         System.out.print(" Deleted user! \n");
                                         
-                                    }else{
-                                        System.out.println("user does not exist in the system.");
-                                    }
-                                        
+                                    }   
                                 }
-                                
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
+                                }
+               
                                 System.out.println("Press a key to continue.");
                                 res = data.nextLine();
                                      
@@ -471,13 +477,16 @@ public class CarsProject {
                                 for(int i = 0; i < city.size(); i +=1){
                                    
                                     if( city.get(i).getId() == verify_id){
+                                        validate_else = false;
                                         System.out.println("The user exists in the system!");
                                         System.out.println("city N°: " + (i+1));
                                         city.get(i).ListCity();
-                                    }else{
-                                        System.out.println("City not found in the system");
                                     }
                                 }
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
+                                        }
+                                
                                 System.out.println("Press a key to continue.");
                                 res = data.nextLine();
                                 
@@ -488,6 +497,7 @@ public class CarsProject {
                                 verify_id = verifyId();
                                 for(int i = 0; i < city.size(); i+=1){
                                     if(city.get(i).getId() == verify_id){
+                                        validate_else = true;
                                         System.out.println("user data curently\n"
                                                 + "user n°" + (i+1));
                                         
@@ -526,11 +536,14 @@ public class CarsProject {
                                         updated_at_city = LocalDateTime.now();
                                         city.get(i).setUpdateAt(updated_at_city);    
                                         
-                                    }else{
-                                        System.out.println("city does not exist in the system");
-                                    }                            
+                                         System.out.println("City successfully updated.\n"); 
+                                    }                        
                                 }
-                                System.out.println("City successfully updated.\n"); 
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
+                                }
+                                
+                               
                                 System.out.print("Press a key to continue.");
                                 res = data.nextLine();
                                 
@@ -541,6 +554,7 @@ public class CarsProject {
                                 verify_id = verifyId();
                                 for(int i = 0; i < city.size(); i +=1){
                                     if(city.get(i).getId() == verify_id){
+                                        validate_else = false;
                                         city.get(i).setId(0);
                                         city.get(i).setName(" ");
                                         city.get(i).setCode(" ");
@@ -550,10 +564,12 @@ public class CarsProject {
                                         city.get(i).setLongitude(0);
                                         city.get(i).setStatus(" ");
                                         updated_at_city = LocalDateTime.now();
-                                    }else{
-                                        System.out.println("City not found in the system");
                                     }
                                 }
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
+                                }
+                                
                                 System.out.print("Press a key to continue.");
                                 res = data.nextLine();
                                 break;
@@ -714,12 +730,14 @@ public class CarsProject {
                                     verify_id = verifyId();
                                     for(int i = 0; i < vehicle.size(); i +=1){
                                         if(vehicle.get(i).getId() == verify_id){
+                                            validate_else = false;
                                             System.out.println("The vehicle exists in the system!");
                                             System.out.println("Vehicle N°: " + (i+1));
                                             vehicle.get(i).listVehicles();
-                                        }else{
-                                            System.out.println("Vehicle not found in the system");
-                                        }                                        
+                                        }                                    
+                                    }
+                                    if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
                                     }
                                     System.out.println("press to key continue");
                                     res = data.nextLine();
@@ -732,7 +750,7 @@ public class CarsProject {
                                     
                                     for(int i = 0; i < vehicle.size(); i+=1){
                                         if(vehicle.get(i).getId() == verify_id){
-                                            
+                                        validate_else = true;    
                                             
                                             System.out.println("enter vin: ");
                                             vin = data.nextLine();
@@ -855,9 +873,10 @@ public class CarsProject {
                                             
                                     
                                             System.out.println("\n Vehicle successfully updated!");
-                                        }else{
-                                            System.out.println("Vehicle not found in the system");
                                         }
+                                    }
+                                    if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
                                     }
                                     System.out.println("\n Press any key to continue.");
                                     res = data.nextLine();
@@ -869,6 +888,7 @@ public class CarsProject {
                                     
                                     for(int i = 0; i< vehicle.size(); i +=1){
                                         if(vehicle.get(i).getId() == verify_id){
+                                            validate_else = true;
                                             System.out.println("vehicle removed!");
                                             
                                             vehicle.get(i).setVin(" ");
@@ -882,10 +902,12 @@ public class CarsProject {
                                             vehicle.get(i).setStatus(" ");
                                             vehicle.get(i).setCreatedAt(null);
                                             vehicle.get(i).setUpdatedAt(null);                         
-                                        }else{
-                                            System.out.println("Vehicle not found in the system");
                                         }
                                     }
+                                    if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
+                                    }
+                                    
                                     System.out.println("press to key continue");
                                     res = data.nextLine();
                                     break;
@@ -965,13 +987,15 @@ public class CarsProject {
                                 
                                 for(int i = 0; i < brand.size(); i+=1){
                                     if(brand.get(i).getId() == verify_id){
+                                        validate_else = true;
                                         System.out.println("The Brand exists in the system!");
                                         System.out.println("user N°: " + (i+1));
                                         brand.get(i).list();
                                         
-                                    }else{
-                                        System.out.println("Brand not found in the system");
                                     }
+                                }
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
                                 }
                                 System.out.println("Press a key to continue");
                                 res = data.nextLine();
@@ -984,7 +1008,7 @@ public class CarsProject {
                                 
                                 for(int i = 0; i < brand.size(); i +=1){
                                     if(brand.get(i).getId() == verify_id){                           
-                                
+                                    validate_else = true;
                                     System.out.println("name brand: ");
                                     name_brand = data.nextLine();
                                     brand.get(i).setName(name_brand);
@@ -1015,10 +1039,11 @@ public class CarsProject {
                                     updated_at_brand = LocalDateTime.now();
                                     brand.get(i).setUpdatedAt(updated_at_brand);
                                     
-                                    }else{
-                                        System.out.println("brand not found in the system");
-                                    }                                    
+                                    }                                
                                 } 
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
+                                }
                                 
                                 System.out.println("Press a key to continue");
                                 res = data.nextLine();
@@ -1032,6 +1057,7 @@ public class CarsProject {
                                 verify_id = verifyId();
                                 for(int i = 0; i < brand.size(); i +=1){
                                     if(brand.get(i).getId() == verify_id){
+                                        validate_else = true;
                                         System.out.println("Brand removed!");
                                         brand.get(i).setName(" ");
                                         brand.get(i).setCode(" ");
@@ -1042,9 +1068,10 @@ public class CarsProject {
                                         brand.get(i).setCreatedAt(null);
                                         brand.get(i).setUpdatedAt(null);
                                         
-                                    }else{
-                                       System.out.println("The brand not found in the system"); 
                                     }
+                                }
+                                if(!validate_else == false){
+                                        System.out.println("user does not exist in the system");
                                 }
                                 System.out.println("Press a key to continue");
                                 res = data.nextLine();
